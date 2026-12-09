@@ -1,0 +1,16 @@
+{
+  "name": "exit-door",
+  "version": "0.1.0",
+  "description": "How big a Solana position can you actually exit? Live Jupiter exit ladders against CoinGecko pool TVL, plus a door-width trend from CoinGecko candles.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "main": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "bin": { "exit-door": "src/cli.ts" },
+  "scripts": {
+    "door": "node src/cli.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": ["solana", "coingecko", "jupiter", "liquidity", "trading", "risk"]
+}
