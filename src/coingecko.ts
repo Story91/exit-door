@@ -77,7 +77,7 @@ export class CoinGeckoOnchain {
   private lastCall = 0
 
   constructor(config: CoinGeckoConfig = {}) {
-    this.fetchImpl = config.fetchImpl ?? fetch
+    this.fetchImpl = (config.fetchImpl ?? fetch).bind(globalThis)
     this.cacheMs = config.cacheMs ?? 60_000
     if (config.apiKey && config.plan !== 'demo') {
       this.base = 'https://pro-api.coingecko.com/api/v3/onchain'

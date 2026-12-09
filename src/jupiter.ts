@@ -35,7 +35,7 @@ export class JupiterQuotes {
   private queue: Promise<unknown> = Promise.resolve()
 
   constructor(options: JupiterOptions = {}) {
-    this.fetchImpl = options.fetchImpl ?? fetch
+    this.fetchImpl = (options.fetchImpl ?? fetch).bind(globalThis)
     this.minGapMs = options.minGapMs ?? 350
   }
 

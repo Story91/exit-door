@@ -10,6 +10,8 @@ widened over the last 7 and 30 days.
 Built for **Long Tail: a Coingecko API Hackathon on Solana** (Trading & Financial Markets track). It also runs as a
 live widget on [Cashboard](https://cashboard.live), a canvas for crypto traders.
 
+![Exit door as a Cashboard widget, measuring POPCAT](docs/cashboard-widget-popcat.jpg)
+
 ## What it finds
 
 Measured on 2026-12-09:
