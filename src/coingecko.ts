@@ -43,6 +43,21 @@ export interface TokenSummary {
   imageUrl: string | null
 }
 
+/** CoinGecko's token info: holders, authorities as CoinGecko reads them, honeypot flag and its trust score. */
+export interface TokenInfo {
+  address: string
+  holdersCount: number | null
+  /** Share of supply held by the 10 largest holders, 0 to 1. */
+  top10Share: number | null
+  mintAuthority: 'yes' | 'no' | 'unknown'
+  freezeAuthority: 'yes' | 'no' | 'unknown'
+  honeypot: 'yes' | 'no' | 'unknown'
+  /** 0 to 100. */
+  gtScore: number | null
+  developerShare: number | null
+  verified: boolean
+}
+
 export interface PoolTrade {
   at: number
   txHash: string
@@ -122,6 +137,23 @@ export class CoinGeckoOnchain {
     const next = this.queue.then(run, run)
     this.queue = next.catch(() => undefined)
     return next
+  }
+
+  async tokenInfo(network: string, address: string): Promise<TokenInfo> {
+    const a = (await this.get(`/networks/${network}/tokens/${address}/info`)).data.attributes
+    const flag = (value: unknown): 'yes' | 'no' | 'unknown' => (value === 'yes' || value === true ? 'yes' : value === 'no' || value === false ? 'no' : 'unknown')
+    const share = (value: unknown): number | null => (value === null || value === undefined || value === '' ? null : num(value) / 100)
+    return {
+      address: a.address,
+      holdersCount: a.holders?.count ?? null,
+      top10Share: share(a.holders?.distribution_percentage?.top_10),
+      mintAuthority: flag(a.mint_authority),
+      freezeAuthority: flag(a.freeze_authority),
+      honeypot: flag(a.is_honeypot),
+      gtScore: a.gt_score === null || a.gt_score === undefined ? null : num(a.gt_score),
+      developerShare: share(a.developer_holding_percentage),
+      verified: Boolean(a.gt_verified)
+    }
   }
 
   /** USD prices for up to 30 tokens per call, batched for longer lists. Tokens without a price are left out. */
